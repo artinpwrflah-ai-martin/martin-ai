@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>MARTIN AI V6</title>
+<style>
+:root{--bg:#0a1220;--panel:#121e31;--panel2:#1b2b43;--text:#edf4ff;--muted:#a0b1ca;--line:#2a3d58;--accent:#70aaff;--user:#234d7d;--bot:#172940}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1a365a 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;min-height:100vh}
+.app{max-width:980px;margin:auto;min-height:100vh;padding:12px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:10px 3px 15px;border-bottom:1px solid var(--line)}
+.logo{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#398df3,#8b5de5);font-size:25px;font-weight:bold;box-shadow:0 8px 25px #438cf455}
+.brand{flex:1}.brand h1{font-size:19px;margin:0 0 4px}.brand p{font-size:11px;color:var(--muted);margin:0}
+.actions{display:flex;gap:7px}.ibtn{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:9px 11px;border-radius:12px;font:inherit}
+.tabs{display:flex;gap:8px;overflow:auto;padding:13px 0}.tab{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:10px 14px;font:inherit}.tab.active{background:#244c7c;color:white;border-color:#4e8bd2}
+main{flex:1;min-height:0}.panel{display:none}.panel.active{display:block}
+.welcome{padding:19px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(135deg,#182d49,#111e31);margin:8px 0 14px}
+.welcome h2{font-size:20px;margin:0 0 8px}.welcome p{font-size:13px;line-height:1.9;color:var(--muted);margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip{border:1px solid #36577c;background:#1a3452;color:#e6f1ff;border-radius:999px;padding:9px 12px;font:inherit;font-size:12px}
+#chat{display:flex;flex-direction:column;gap:11px;padding:5px 0 16px}.msg{max-width:91%;padding:12px 15px;border-radius:17px;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-start;background:var(--user);border-bottom-right-radius:5px}.msg.bot{align-self:flex-end;background:var(--bot);border:1px solid var(--line);border-bottom-left-radius:5px}.meta{font-size:10px;color:#a9bfdc;margin-bottom:3px}
+.composer{position:sticky;bottom:0;padding:10px 0 max(10px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 22%)}.inputrow{display:flex;gap:8px;background:var(--panel);border:1px solid #38516f;padding:8px;border-radius:17px}
+textarea{flex:1;min-height:46px;max-height:135px;resize:none;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:10px;line-height:1.7}.send{background:linear-gradient(135deg,#398df3,#775fe3);border:0;color:white;border-radius:13px;padding:0 18px;font-weight:bold}
+.smallnote{text-align:center;font-size:10px;color:var(--muted);padding-top:7px}
+.sectiontitle{font-size:18px;margin:10px 0}.sub{color:var(--muted);font-size:12px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:14px 0}
+.planet{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;text-align:center;cursor:pointer}.planet .emoji{font-size:27px}.planet b{display:block;margin:5px 0}.planet small{color:var(--muted)}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;line-height:1.9;font-size:13px}.info h3{margin:0 0 7px;font-size:16px}.info p{margin:5px 0;color:#d7e4f7}.info ul{padding-right:20px;margin:6px 0}.info li{margin:4px 0}
+.calcbox{background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:17px;margin:12px 0}.calcbox input{width:100%;padding:13px;border-radius:11px;background:var(--bg);border:1px solid var(--line);color:var(--text);font:inherit;direction:ltr;text-align:left}.calcbox button{margin-top:9px;background:#347fdf;color:white;border:0;padding:11px 16px;border-radius:11px;font:inherit}.result{direction:ltr;text-align:left;overflow-wrap:anywhere;background:#0a1829;border:1px solid #315477;border-radius:12px;padding:12px;margin-top:12px;line-height:1.8;color:#bfe0ff}
+footer{font-size:10px;text-align:center;color:var(--muted);padding:10px}
+.light{--bg:#f2f6fc;--panel:#fff;--panel2:#e7eef8;--text:#17243a;--muted:#60718b;--line:#d5dfed;--user:#d7eaff;--bot:#fff;background:radial-gradient(ellipse at 10% 0%,#dceaff 0,transparent 38%),var(--bg)}
+.light .welcome{background:linear-gradient(135deg,#fff,#edf4ff)}.light .chip{background:#edf4ff;color:#244b78;border-color:#c8d9ef}.light .info p{color:#354a65}.light .result{background:#eef6ff;color:#173d69}
+@media(max-width:560px){.app{padding:9px}.msg{max-width:96%}.brand h1{font-size:17px}.ibtn{padding:8px}.welcome{padding:15px}}
+</style></head>
+<body><div class="app">
+<header><div class="logo">M</div><div class="brand"><h1>MARTIN AI <span style="color:#78adff">V6</span></h1><p>دانشنامه منظومه شمسی · محاسبات عددی دقیق · گفت‌وگوی فارسی</p></div>
+<div class="actions"><button class="ibtn" id="theme">☀️</button><button class="ibtn" id="clear" title="گفتگوی تازه">＋</button></div></header>
+<nav class="tabs"><button class="tab active" data-tab="assistant">💬 دستیار</button><button class="tab" data-tab="space">🪐 دانشنامه فضا</button><button class="tab" data-tab="calculator">✖️ ماشین‌حساب پیشرفته</button></nav>
+<main>
+<section class="panel active" id="assistant">
+<div class="welcome" id="welcome"><h2>سلام! من مارتین هستم 🚀</h2><p>هرطور راحتی سؤال بپرس؛ لازم نیست جمله‌ات دقیقاً شبیه یک نمونه باشد. می‌توانی درباره فضا حرف بزنی یا محاسبه‌های خیلی بزرگ انجام بدهی.</p>
+<div class="chips"><button class="chip" data-q="درباره مریخ برام توضیح بده">مریخ چه ویژگی‌هایی داره؟</button><button class="chip" data-q="یه توضیح کامل درباره منظومه شمسی بده">منظومه شمسی چیه؟</button><button class="chip" data-q="۱۲۳۴۵۶۷۸۹۰۱۲۳۴۵۶۷۸۹ ضربدر ۹۸۷۶۵۴۳۲۱۰۹۸۷۶۵۴۳۲۱ چنده؟">ضرب خیلی بزرگ</button><button class="chip" data-q="یه جوک بگو">یه جوک بگو 😄</button></div></div><div id="chat" aria-live="polite"></div>
+</section>
+<section class="panel" id="space"><h2 class="sectiontitle">دانشنامه منظومه شمسی 🪐</h2><p class="sub">برای دیدن توضیحات هر جرم آسمانی، روی کارت آن بزن. اطلاعات بر پایه منابع علمی عمومی است و ممکن است با پژوهش‌های تازه به‌روز شود.</p><div class="grid" id="planetGrid"></div><div id="spaceDetail"></div></section>
+<section class="panel" id="calculator"><h2 class="sectiontitle">ماشین‌حساب اعداد بسیار بزرگ</h2><p class="sub">ضرب اعداد صحیح با دقت کامل انجام می‌شود؛ محدود به ۱۵ یا ۱۶ رقم نیست. می‌توانی از رقم‌های فارسی یا انگلیسی استفاده کنی.</p><div class="calcbox"><label for="expr" class="sub">عبارت ریاضی (مثلاً ۱۲۳۴۵ × ۹۸۷۶۵ یا 12345*98765)</label><input id="expr" placeholder="عدد اول × عدد دوم" inputmode="text"><button id="calculate">محاسبه دقیق</button><div id="calcResult" class="result" style="display:none"></div></div><div class="info"><h3>جدول ضرب تعاملی</h3><p>یک عدد انتخاب کن تا جدول ضرب آن از ۱ تا ۲۰ نمایش داده شود.</p><input id="tableNum" value="۱۲" inputmode="numeric"><button id="makeTable">نمایش جدول ضرب</button><div id="tableResult"></div></div></section>
+</main><div class="composer" id="composer"><div class="inputrow"><textarea id="message" rows="1" placeholder="مثلاً: چرا زحل حلقه داره؟ یا ۸۷۶۵۴۳۲۱ ضربدر ۱۲۳۴۵۶۷۸۹"></textarea><button class="send" id="send">ارسال</button></div><div class="smallnote">حافظه گفتگو در همین مرورگر ذخیره می‌شود · پاسخ‌های عمومی این نسخه آفلاین‌اند و ممکن است همه پرسش‌های آزاد را پوشش ندهند.</div></div><footer>MARTIN AI V6 · ساخته‌شده برای یادگیری و کنجکاوی</footer></div>
+<script>
+const $=id=>document.getElementById(id);
+const planets=[
+{name:'عطارد',en:'Mercury',emoji:'☿️',kind:'سیاره سنگی',order:'اولین سیاره از خورشید',diam:'حدود ۴٬۸۸۰ کیلومتر',year:'حدود ۸۸ روز زمینی',day:'حدود ۵۹ روز زمینی برای یک چرخش نسبت به ستاره‌ها',temp:'روزها بسیار داغ و شب‌ها بسیار سرد؛ به دلیل جو بسیار رقیق',moons:'۰',facts:'کوچک‌ترین سیاره منظومه شمسی و نزدیک‌ترین سیاره به خورشید است. سطح آن پر از دهانه‌های برخوردی است. با وجود نزدیکی به خورشید، گرم‌ترین سیاره نیست؛ زهره گرم‌تر است.',more:'هسته فلزی بزرگی دارد و میدان مغناطیسی ضعیفی ایجاد می‌کند. مدارش کشیده است. فضاپیمای مارینر ۱۰ و مسنجر از آن بازدید کرده‌اند؛ مأموریت بپی‌کلمبو نیز برای مطالعه آن طراحی شده است.',aliases:['عطارد','تیر','مرکوری']},
+{name:'زهره',en:'Venus',emoji:'♀️',kind:'سیاره سنگی',order:'دومین سیاره از خورشید',diam:'حدود ۱۲٬۱۰۴ کیلومتر',year:'حدود ۲۲۵ روز زمینی',day:'حدود ۲۴۳ روز زمینی؛ چرخش وارونه',temp:'میانگین سطح نزدیک ۴۶۵ درجه سانتی‌گراد',moons:'۰',facts:'داغ‌ترین سیاره منظومه شمسی است. جو بسیار ضخیم و سرشار از دی‌اکسید کربن دارد و اثر گلخانه‌ای شدید گرمای آن را نگه می‌دارد. ابرهای آن قطره‌های اسید سولفوریک دارند.',more:'زهره از بسیاری از سیاره‌ها درخشان‌تر دیده می‌شود و گاهی ستاره صبحگاهی یا شامگاهی نام می‌گیرد. چرخش آن آهسته و در خلاف جهت بیشتر سیاره‌هاست. فشار سطحی آن بسیار زیاد است.',aliases:['زهره','ناهید','ونوس']},
+{name:'زمین',en:'Earth',emoji:'🌍',kind:'سیاره سنگی',order:'سومین سیاره از خورشید',diam:'حدود ۱۲٬۷۴۲ کیلومتر',year:'حدود ۳۶۵٫۲۵ روز',day:'حدود ۲۳ ساعت و ۵۶ دقیقه نسبت به ستاره‌ها',temp:'میانگین دمای سطح حدود ۱۵ درجه سانتی‌گراد',moons:'۱ ماه طبیعی',facts:'تنها جهانی است که تاکنون وجود حیات در آن تأیید شده است. آب مایع فراوان روی سطح، جو مناسب و میدان مغناطیسی دارد. حدود ۷۱ درصد سطح آن با آب پوشیده شده است.',more:'زمین پوسته‌ای تکه‌تکه به نام صفحات تکتونیکی دارد. ماه بر جزر و مد اثر می‌گذارد و به پایداری نسبی محور چرخش زمین کمک می‌کند.',aliases:['زمین','ارض','کره زمین']},
+{name:'مریخ',en:'Mars',emoji:'🔴',kind:'سیاره سنگی',order:'چهارمین سیاره از خورشید',diam:'حدود ۶٬۷۷۹ کیلومتر',year:'حدود ۶۸۷ روز زمینی',day:'حدود ۲۴ ساعت و ۳۷ دقیقه',temp:'میانگین نزدیک منفی ۶۵ درجه سانتی‌گراد',moons:'۲ قمر: فوبوس و دیموس',facts:'به‌خاطر اکسید آهن در خاکش سرخ‌رنگ دیده می‌شود. آتشفشان سپرمانند المپوس مانس و دره عظیم والس مارینریس در آن قرار دارند. نشانه‌هایی از رودخانه‌ها و دریاچه‌های باستانی دیده شده است.',more:'جو آن نازک و بیشتر از دی‌اکسید کربن تشکیل شده. مریخ‌نوردهای کنجکاوی و استقامت سطح آن را بررسی کرده‌اند. دانشمندان به دنبال نشانه‌های حیات میکروبی باستانی و امکان مأموریت‌های انسانی آینده هستند.',aliases:['مریخ','بهرام','مارس']},
+{name:'مشتری',en:'Jupiter',emoji:'🟠',kind:'غول گازی',order:'پنجمین سیاره از خورشید',diam:'حدود ۱۳۹٬۸۲۰ کیلومتر',year:'حدود ۱۱٫۹ سال زمینی',day:'حدود ۹ ساعت و ۵۶ دقیقه',temp:'دمای بالای ابرها حدود منفی ۱۱۰ درجه سانتی‌گراد',moons:'ده‌ها قمر؛ شمارش با کشف‌های تازه تغییر می‌کند',facts:'بزرگ‌ترین سیاره منظومه شمسی است و جرمش از مجموع جرم همه سیاره‌های دیگر بیشتر است. لکه سرخ بزرگ طوفانی عظیم و پایدار در جو آن است.',more:'بیشتر از هیدروژن و هلیوم ساخته شده و حلقه‌های کم‌نور دارد. قمرهای مشهورش آیو، اروپا، گانیمد و کالیستو هستند. گانیمد بزرگ‌ترین قمر شناخته‌شده منظومه شمسی است.',aliases:['مشتری','برجیس','ژوپیتر','ژوپیتر']},
+{name:'زحل',en:'Saturn',emoji:'🪐',kind:'غول گازی',order:'ششمین سیاره از خورشید',diam:'حدود ۱۱۶٬۴۶۰ کیلومتر',year:'حدود ۲۹٫۴ سال زمینی',day:'حدود ۱۰ ساعت و ۳۳ دقیقه',temp:'دمای بالای ابرها حدود منفی ۱۴۰ درجه سانتی‌گراد',moons:'بیش از صد قمر شناخته‌شده؛ شمار دقیق متغیر است',facts:'به حلقه‌های پهن و روشنش مشهور است. حلقه‌ها از تکه‌های یخ و سنگ تشکیل شده‌اند. چگالی میانگین زحل از آب کمتر است، اما این به معنی امکان شناورکردنش در یک اقیانوس واقعی نیست.',more:'قمر تیتان جو ضخیم و دریاچه‌های متان و اتان دارد. انسلادوس فواره‌هایی از بخار آب و یخ به فضا پرتاب می‌کند و احتمال وجود اقیانوس زیرسطحی در آن بررسی می‌شود.',aliases:['زحل','کیوان','ساترن']},
+{name:'اورانوس',en:'Uranus',emoji:'🩵',kind:'غول یخی',order:'هفتمین سیاره از خورشید',diam:'حدود ۵۰٬۷۲۴ کیلومتر',year:'حدود ۸۴ سال زمینی',day:'حدود ۱۷ ساعت و ۱۴ دقیقه؛ چرخش وارونه',temp:'کمینه دمای جو بسیار پایین؛ از سردترین جوهای سیاره‌ای',moons:'۲۸ قمر شناخته‌شده در فهرست‌های کنونی؛ تعداد ممکن است تغییر کند',facts:'غول یخی با رنگ آبی‌سبز ناشی از متان جو است. محور چرخشش به‌شدت کج است و تقریباً به پهلو می‌چرخد؛ بنابراین فصل‌های بسیار طولانی دارد.',more:'جو آن عمدتاً هیدروژن و هلیوم و مقداری متان دارد. حلقه‌های باریک و کم‌نور دارد. تنها فضاپیمای وویجر ۲ در سال ۱۹۸۶ از نزدیکی آن گذر کرد.',aliases:['اورانوس','اورانوس']},
+{name:'نپتون',en:'Neptune',emoji:'🔵',kind:'غول یخی',order:'هشتمین و دورترین سیاره شناخته‌شده',diam:'حدود ۴۹٬۲۴۴ کیلومتر',year:'حدود ۱۶۵ سال زمینی',day:'حدود ۱۶ ساعت',temp:'دمای بالای ابرها حدود منفی ۲۰۰ درجه سانتی‌گراد',moons:'۱۶ قمر شناخته‌شده در فهرست‌های کنونی',facts:'دورترین سیاره از خورشید است و بادهای بسیار سریع دارد. رنگ آبی آن تا حدی به متان جو مربوط است. وجودش ابتدا با محاسبات ریاضی پیش‌بینی شد و سپس رصد شد.',more:'قمر بزرگ آن تریتون در مداری وارونه حرکت می‌کند و احتمالاً جرمی به‌دام‌افتاده از کمربند کویپر است. وویجر ۲ در سال ۱۹۸۹ از کنار نپتون گذشت.',aliases:['نپتون','نپتون']},
+];
+const dwarf=[
+['سرس','بزرگ‌ترین جرم کمربند سیارکی و تنها سیاره کوتوله در بخش درونی منظومه شمسی.'],
+['پلوتو','در سال ۲۰۰۶ در رده سیاره کوتوله قرار گرفت؛ در کمربند کویپر است و قمر بزرگش شارون نام دارد.'],
+['هاومیا','جرمی کشیده و بسیار سریع‌چرخان در ناحیه فراسوی نپتون؛ حلقه و دو قمر شناخته‌شده دارد.'],
+['ماکی‌ماکی','جرم یخی دوردست کمربند کویپر با یک قمر شناخته‌شده.'],
+['اریس','سیاره کوتوله دوردست با قمری به نام دیسنومیا؛ کشف آن در بحث تعریف سیاره نقش داشت.']
+];
+const aliasMap={};
+planets.forEach(p=>p.aliases.forEach(a=>aliasMap[norm(a)]=p));
+function norm(s){return String(s||'').toLowerCase().replace(/[ي]/g,'ی').replace(/[ك]/g,'ک').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[ًٌٍَُِّْـ]/g,'').replace(/[؟?!،,.؛:()\[\]{}"'«»]/g,' ').replace(/\s+/g,' ').trim()}
+function showPlanet(p){return `${p.name} (${p.en})\n${p.order} · ${p.kind}\nقطر: ${p.diam}\nمدت گردش به دور خورشید: ${p.year}\nمدت چرخش محوری: ${p.day}\nقمرها: ${p.moons}\n\n${p.facts}\n\nاطلاعات بیشتر: ${p.more}`}
+function buildSpace(){
+ $('planetGrid').innerHTML='';
+ planets.forEach(p=>{let d=document.createElement('button');d.className='planet';d.innerHTML=`<div class="emoji">${p.emoji}</div><b>${p.name}</b><small>${p.kind}</small>`;d.onclick=()=>{$('spaceDetail').innerHTML='';let box=document.createElement('div');box.className='info';let h=document.createElement('h3');h.textContent=p.name+' — '+p.en;let t=document.createElement('p');t.textContent=showPlanet(p);box.append(h,t);$('spaceDetail').append(box)};$('planetGrid').append(d)});
+ const sections=[
+ ['خورشید','خورشید ستاره مرکزی منظومه شمسی و منبع اصلی نور و گرمای آن است. بیشتر از هیدروژن و هلیوم ساخته شده و انرژی‌اش از همجوشی هسته‌ای در هسته تولید می‌شود. گرانش خورشید سیاره‌ها، سیارک‌ها و دنباله‌دارها را در مدار نگه می‌دارد. بیش از ۹۹ درصد جرم کل منظومه شمسی در خورشید متمرکز است.'],
+ ['ساختار و پیدایش','منظومه شمسی حدود ۴٫۶ میلیارد سال پیش از فروپاشی ابر بزرگی از گاز و غبار شکل گرفت. خورشید در مرکز پدید آمد و مواد باقی‌مانده در دیسکی چرخان به هم پیوستند و سیاره‌ها و اجرام کوچک‌تر را ساختند.'],
+ ['سیاره‌های درونی','عطارد، زهره، زمین و مریخ سیاره‌های سنگی یا زمین‌سان‌اند. آن‌ها سطح جامد دارند و نسبت به غول‌های بیرونی کوچک‌تر و چگال‌ترند.'],
+ ['غول‌های بیرونی','مشتری و زحل غول گازی‌اند و عمدتاً از هیدروژن و هلیوم تشکیل شده‌اند. اورانوس و نپتون غول یخی‌اند و سهم بیشتری از مواد فرّار مانند آب، آمونیاک و متان در لایه‌های درونی دارند.'],
+ ['سیاره‌های کوتوله','اتحادیه بین‌المللی اخترشناسی پنج سیاره کوتوله رسمی شناخته‌شده را نام‌گذاری کرده است: '+dwarf.map(x=>x[0]).join('، ')+'. سیاره کوتوله به دور خورشید می‌گردد و تقریباً گرد است، اما همسایگی مداری خود را از اجرام دیگر پاک‌سازی نکرده است.'],
+ ['کمربند سیارکی','بیشتر سیارک‌های شناخته‌شده در ناحیه‌ای میان مدار مریخ و مشتری قرار دارند. این اجرام بازمانده‌های شکل‌گیری منظومه شمسی‌اند. فاصله میان سیارک‌ها بسیار زیاد است؛ مثل فیلم‌ها یک دیوار فشرده از سنگ نیست.'],
+ ['کمربند کویپر','ناحیه‌ای پهن و دیسک‌مانند فراتر از مدار نپتون، تقریباً از ۳۰ واحد نجومی به بیرون. اجرام یخی فراوانی دارد؛ پلوتو و آرّوکوت از نمونه‌های شناخته‌شده‌اند.'],
+ ['ابر اورت','پوسته‌ای کروی و بسیار دوردست از اجرام یخی که وجودش از مسیر برخی دنباله‌دارها و مدل‌ها استنباط می‌شود؛ هنوز مستقیماً مشاهده نشده است.'],
+ ['قمرها','قمر یا ماه، جرمی طبیعی است که به دور یک سیاره یا جرم دیگر می‌گردد. قمرها اندازه‌ها و ترکیب‌های بسیار متفاوتی دارند؛ اروپا و انسلادوس به‌دلیل شواهد اقیانوس زیرسطحی مورد توجه‌اند و تیتان جو ضخیم دارد.'],
+ ['سیارک، دنباله‌دار و شهاب','سیارک عمدتاً سنگی یا فلزی است. دنباله‌دار از یخ و غبار و سنگ تشکیل شده و نزدیک خورشید می‌تواند گیسو و دنباله بسازد. شهاب نور حاصل ورود ذره به جو است؛ اگر بخشی به سطح برسد شهاب‌سنگ نام دارد.'],
+ ['گرانش و مدار','گرانش نیروی جاذبه میان جرم‌هاست. سیاره‌ها مدارهایی تقریباً بیضوی دارند و نزدیک‌تر بودن به خورشید معمولاً به معنای گردش مداری سریع‌تر و سال کوتاه‌تر است. فاصله متوسط زمین تا خورشید را یک واحد نجومی می‌نامند؛ حدود ۱۵۰ میلیون کیلومتر.'],
+ ['فضاپیماهای کاوشگر','وویجرها از سیاره‌های بیرونی گذر کردند و به فضای میان‌ستاره‌ای وارد شدند. کاسینی زحل را بررسی کرد؛ جونو مشتری را مطالعه می‌کند؛ نیوهورایزنز از پلوتو و سپس آرّوکوت گذشت؛ مریخ‌نوردها سطح مریخ را کاوش می‌کنند.']
+ ];
+ sections.forEach(([h,t])=>{let d=document.createElement('div');d.className='info';let a=document.createElement('h3');a.textContent=h;let b=document.createElement('p');b.textContent=t;d.append(a,b);$('spaceDetail').append(d)});
+}
+function toAscii(s){return String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))}
+function parseIntegerExpression(raw){
+ let s=toAscii(raw).replace(/[٬,]/g,'').replace(/×/g,'*').replace(/✖/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
+ s=s.replace(/ضرب\s*در|ضربدر|ضربِ|ضرب/g,'*').replace(/به علاوه|بعلاوه/g,'+').replace(/منهای/g,'-').replace(/تقسیم\s*بر|تقسیم\s*به/g,'/');
+ s=s.replace(/حاصل\s*(ضرب)?|چند\s*می\s*شود|چند\s*میشه|چقدر\s*می\s*شود|چقدر\s*میشه|حساب\s*کن|لطفا|لطفاً/g,'').replace(/[؟?=]/g,'').trim();
+ if(!s || !/[0-9]/.test(s) || !/[+*\-]/.test(s))return null;
+ if(!/^[0-9+*\-()\s]+$/.test(s))return null;
+ const tokens=s.match(/\d+|[()+*\-]/g);if(!tokens||tokens.join('')!==s.replace(/\s/g,''))return null;
+ let i=0;
+ function expr(){let v=term();while(tokens[i]==='+'||tokens[i]==='-'){let op=tokens[i++],r=term();v=op==='+'?v+r:v-r}return v}
+ function term(){let v=factor();while(tokens[i]==='*'){i++;v=v*factor()}return v}
+ function factor(){if(tokens[i]==='+'){i++;return factor()}if(tokens[i]==='-'){i++;return -factor()}if(tokens[i]==='('){i++;let v=expr();if(tokens[i++]!==')')throw Error('پرانتز');return v}let x=tokens[i++];if(!/^\d+$/.test(x||''))throw Error('عدد');return BigInt(x)}
+ try{let result=expr();if(i!==tokens.length)return null;return result.toString()}catch(e){return null}
+}
+const jokes=['چرا کتاب ریاضی ناراحت بود؟ چون پر از مسئله بود! 😄','چرا کامپیوتر سرما خورد؟ چون پنجره‌هاش باز بود! 😂','معلم گفت چرا دیر اومدی؟ گفت تابلو نوشته بود آهسته برانید، مدرسه! 😁','به ساعت گفتم عجله نکن؛ گفت وقتم کمه! ⏰'];
+let jokeN=0, history=[];try{history=JSON.parse(localStorage.getItem('martin6chat')||'[]')}catch(e){history=[]}
+function add(role,txt,save=true){let d=document.createElement('div');d.className='msg '+role;let m=document.createElement('div');m.className='meta';m.textContent=role==='user'?'شما':'MARTIN AI';let b=document.createElement('div');b.textContent=txt;d.append(m,b);$('chat').append(d);$('welcome').style.display='none';if(save){history.push({role,text:txt});history=history.slice(-100);try{localStorage.setItem('martin6chat',JSON.stringify(history))}catch(e){}}$('chat').scrollIntoView({behavior:'smooth',block:'end'})}
+function answer(q){
+ const s=norm(q);
+ if(!s)return 'یه پیام بنویس تا با هم شروع کنیم 🙂';
+ if(/^(سلام|درود|سلام مارتین|سلام خوبی)/.test(s))return 'سلام! خوش اومدی 🚀 هرچی دوست داری بپرس؛ از منظومه شمسی تا محاسبات بزرگ.';
+ if(['خداحافظ','فعلا','بای'].some(x=>s.includes(x)))return 'فعلاً! روز خوبی داشته باشی 👋';
+ if(['جوک','لطیفه','بخندون','خنده دار'].some(x=>s.includes(x))){return jokes[jokeN++%jokes.length]}
+ if(['اسمت چیه','اسم تو','خودت رو معرفی','تو کی هستی'].some(x=>s.includes(x)))return 'من MARTIN AI V6 هستم؛ دستیار فارسی با دانشنامه منظومه شمسی و ماشین‌حساب اعداد صحیح بسیار بزرگ. 🤖';
+ let calc=parseIntegerExpression(q);if(calc!==null)return 'پاسخ دقیق:\n'+calc+'\n\nتعداد رقم‌های جواب: '+calc.replace('-','').length;
+ const planet=planets.find(p=>p.aliases.some(a=>s.includes(norm(a))));
+ if(planet){
+  if(s.includes('قمر')||s.includes('ماه'))return planet.name+' دارای '+planet.moons+' است. '+planet.more;
+  if(s.includes('چند')&&s.includes('خورشید'))return planet.name+' '+planet.order+'.';
+  return showPlanet(planet);
+ }
+ if(s.includes('منظومه شمسی')||s.includes('سیاره های منظومه')||s.includes('ترتیب سیاره')){
+  return 'منظومه شمسی سامانه‌ای است که خورشید در مرکز آن قرار دارد و اجرام با گرانش به آن وابسته‌اند. هشت سیاره به ترتیب از خورشید: عطارد، زهره، زمین، مریخ، مشتری، زحل، اورانوس و نپتون. همچنین پنج سیاره کوتوله رسمی نام‌گذاری‌شده، صدها قمر و تعداد بسیار زیادی سیارک، دنباله‌دار و ذرات کوچک دارد. حدود ۴٫۶ میلیارد سال پیش شکل گرفته است. می‌توانی نام هر سیاره را بگویی تا جداگانه توضیح بدهم.';
+ }
+ if(s.includes('خورشید'))return 'خورشید ستاره‌ای در مرکز منظومه شمسی است. انرژی آن از همجوشی هسته‌ای هیدروژن به هلیوم در هسته تولید می‌شود. نورش حدود ۸ دقیقه و ۲۰ ثانیه طول می‌کشد تا به زمین برسد. گرانش آن مدار سیاره‌ها را نگه می‌دارد.';
+ if(s.includes('پلوتو')||s.includes('سیاره کوتوله'))return 'پنج سیاره کوتوله رسمی نام‌گذاری‌شده عبارت‌اند از سرس، پلوتو، هاومیا، ماکی‌ماکی و اریس. پلوتو در سال ۲۰۰۶ در گروه سیاره‌های کوتوله طبقه‌بندی شد، چون همسایگی مداری خود را پاک‌سازی نکرده است.';
+ if(s.includes('کمربند سیارک'))return 'کمربند اصلی سیارکی میان مریخ و مشتری قرار دارد. این ناحیه پر از اجرام سنگی و فلزی است که از دوران آغازین منظومه شمسی باقی مانده‌اند. فاصله میان اجرام بسیار زیاد است.';
+ if(s.includes('کویپر'))return 'کمربند کویپر ناحیه‌ای پهن از اجرام یخی فراتر از مدار نپتون است. پلوتو و آرّوکوت از اجرام شناخته‌شده آن هستند. این ناحیه از بازمانده‌های شکل‌گیری منظومه شمسی تشکیل شده است.';
+ if(s.includes('اورت'))return 'ابر اورت پوسته‌ای کروی و بسیار دوردست از اجرام یخی است که تصور می‌شود برخی دنباله‌دارهای بلنددوره از آن می‌آیند. هنوز مستقیماً مشاهده نشده و وجودش بر پایه مدل‌ها و مدار دنباله‌دارها استنباط شده است.';
+ if(s.includes('دنباله دار'))return 'دنباله‌دار جرمی از یخ، غبار و سنگ است. وقتی به خورشید نزدیک می‌شود، بخشی از یخ آن بخار می‌شود و گیسو و دنباله‌ای از گاز و غبار می‌سازد. دنباله معمولاً در جهت مخالف خورشید کشیده می‌شود.';
+ if(s.includes('شهاب'))return 'شهاب نور درخشانی است که هنگام ورود ذره‌ای فضایی به جو ایجاد می‌شود. اگر بخشی از آن به سطح زمین برسد، به آن شهاب‌سنگ می‌گویند. خود جرم کوچک در فضا پیش از ورود به جو شهاب‌واره نامیده می‌شود.';
+ if(s.includes('قمر')||s.includes('ماه های'))return 'قمر یا ماه، جرم طبیعی‌ای است که به دور سیاره یا جرم دیگری می‌گردد. زمین یک ماه دارد؛ مریخ دو قمر کوچک به نام فوبوس و دیموس دارد. قمرهای مشتری، زحل و سیاره‌های کوتوله بسیار متنوع‌اند.';
+ if(s.includes('چرا آسمان آبی')||s.includes('چرا آسمون آبی'))return 'مولکول‌های جو نور آبی خورشید را بیشتر از رنگ‌های با طول موج بلندتر پراکنده می‌کنند؛ به همین دلیل آسمان در روز معمولاً آبی دیده می‌شود.';
+ if(s.includes('جدول ضرب'))return 'برای دیدن جدول ضرب هر عدد، به بخش «ماشین‌حساب پیشرفته» برو و عدد دلخواهت را وارد کن. می‌توانم ضرب‌های خیلی بزرگ را هم دقیق حساب کنم.';
+ if(s.includes('کمک')||s.includes('چه کارهایی بلدی'))return 'می‌تونم درباره خورشید، هشت سیاره، قمرها، سیاره‌های کوتوله، سیارک‌ها، دنباله‌دارها، کمربند کویپر و ابر اورت توضیح بدم؛ ضرب اعداد بسیار طولانی رو دقیق انجام بدم؛ و جدول ضرب ۱ تا ۲۰ هر عدد رو بسازم.';
+ if(s.includes('چند')||s.includes('چیست')||s.includes('چیه')||s.includes('چرا')||s.includes('چطور')||s.includes('کجاست')||s.includes('توضیح'))return 'سؤالت رو گرفتم، اما این نسخه هنوز به اینترنت یا مدل زبانی کامل وصل نیست و دانش داخلی‌اش محدود به موضوعات مشخص است. اگر درباره منظومه شمسی بپرسی، نام جرم آسمانی یا موضوعش رو هم بگو تا دقیق‌تر راهنمایی‌ات کنم.';
+ return 'می‌فهمم که می‌خوای درباره این موضوع گفتگو کنیم. در این نسخه می‌تونم به‌صورت آفلاین درباره منظومه شمسی و محاسبات دقیق کمک کنم؛ اما برای هر موضوع آزاد به مدل هوش مصنوعی آنلاین و اتصال امن نیاز داریم.';
+}
+function send(){let v=$('message').value.trim();if(!v)return;add('user',v);$('message').value='';$('message').style.height='auto';let a=answer(v);setTimeout(()=>add('bot',a),100)}
+$('send').onclick=send;$('message').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};$('message').oninput=e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,135)+'px'};
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('message').value=b.dataset.q;send()});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));$('composer').style.display=b.dataset.tab==='assistant'?'block':'none'});
+$('theme').onclick=()=>{document.body.classList.toggle('light');localStorage.setItem('martin6theme',document.body.classList.contains('light')?'light':'dark')};if(localStorage.getItem('martin6theme')==='light')document.body.classList.add('light');
+$('clear').onclick=()=>{if(confirm('گفتگو پاک شود؟')){history=[];localStorage.removeItem('martin6chat');$('chat').innerHTML='';$('welcome').style.display='block'}};
+$('calculate').onclick=()=>{let r=parseIntegerExpression($('expr').value);$('calcResult').style.display='block';$('calcResult').textContent=r===null?'عبارت را بررسی کن. نمونه: ۱۲۳۴۵۶ × ۷۸۹۰۱۲۳۴۵۶۷۸۹':r+'\n\nتعداد رقم‌ها: '+r.replace('-','').length};
+$('expr').addEventListener('keydown',e=>{if(e.key==='Enter')$('calculate').click()});
+$('makeTable').onclick=()=>{let n=toAscii($('tableNum').value.trim());if(!/^\d+$/.test(n)||n.length>100){$('tableResult').textContent='لطفاً یک عدد صحیح معتبر وارد کن.';return}let x=BigInt(n),out=[];for(let i=1n;i<=20n;i++)out.push(`${x.toString()} × ${i} = ${(x*i).toString()}`);$('tableResult').textContent=out.join('\n');$('tableResult').style.whiteSpace='pre-wrap';$('tableResult').style.direction='ltr';$('tableResult').style.textAlign='left';$('tableResult').style.lineHeight='2';$('tableResult').style.marginTop='12px';$('tableResult').style.overflowWrap='anywhere'};
+buildSpace();history.slice(-80).forEach(m=>add(m.role,m.text,false));if(history.length)$('welcome').style.display='none';
+</script></body></html>
