@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Martin AI V9 — دستیار هوشمند</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-glow: rgba(88, 166, 255, 0.2);
+      --user-msg: #1f6feb;
+      --bot-msg: #21262d;
+      --ok: #3fb950;
+      --warn: #d29922;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif; }
+    body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+    header {
+      background: var(--panel); border-bottom: 1px solid var(--border);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .badge { font-size: 0.72rem; background: var(--accent-glow); color: var(--accent); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent); }
+    .actions { display: flex; gap: 8px; }
+    button {
+      background: var(--bot-msg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; font-size: 0.85rem; cursor: pointer;
+    }
+    button.primary { background: var(--user-msg); border-color: var(--accent); }
+    main { flex: 1; display: flex; overflow: hidden; }
+    aside {
+      width: 240px; background: var(--panel); border-left: 1px solid var(--border);
+      padding: 12px; overflow-y: auto; display: none; flex-direction: column; gap: 8px;
+    }
+    aside.open { display: flex; }
+    .chat-item {
+      padding: 8px 10px; border-radius: 8px; background: var(--bot-msg);
+      cursor: pointer; font-size: 0.85rem; border: 1px solid transparent;
+    }
+    .chat-item.active { border-color: var(--accent); }
+    .chat-wrap { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    #messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .msg {
+      max-width: 85%; padding: 10px 14px; border-radius: 14px; line-height: 1.6;
+      font-size: 0.94rem; white-space: pre-wrap; word-wrap: break-word;
+    }
+    .msg.user { align-self: flex-start; background: var(--user-msg); border-bottom-right-radius: 4px; }
+    .msg.bot { align-self: flex-end; background: var(--bot-msg); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+    footer {
+      background: var(--panel); border-top: 1px solid var(--border);
+      padding: 10px 12px; display: flex; gap: 8px; align-items: center;
+    }
+    #input {
+      flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.95rem; outline: none;
+    }
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal-card input {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 10px; font-size: 0.9rem;
+    }
+    .hint { font-size: 0.78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>مارتین AI</span>
+      <span class="badge">V9 Modular</span>
+    </div>
+    <div class="actions">
+      <button onclick="toggleSidebar()">چت‌ها</button>
+      <button onclick="newChat()">جدید</button>
+      <button onclick="openSettings()">تنظیمات</button>
+    </div>
+  </header>
+
+  <main>
+    <aside id="sidebar">
+      <div style="font-size:0.82rem;color:var(--muted);">تاریخچه گفتگوها</div>
+      <div id="chatList"></div>
+    </aside>
+    <section class="chat-wrap">
+      <div id="messages"></div>
+      <footer>
+        <input id="input" type="text" placeholder="پیامت یا دستور آفلاین را بنویس... (مثلاً: راهنما)" onkeydown="if(event.key==='Enter') sendMessage()" />
+        <button class="primary" onclick="sendMessage()">ارسال</button>
+      </footer>
+    </section>
+  </main>
+
+  <div id="settingsModal" class="modal">
+    <div class="modal-card">
+      <h3>تنظیمات Martin AI</h3>
+      <div>
+        <label class="hint">نام تو:</label>
+        <input id="userNameInput" placeholder="مثلاً آرتین" />
+      </div>
+      <div>
+        <label class="hint">کلید Gemini API (اختیاری - برای حالت آنلاین):</label>
+        <input id="apiKeyInput" type="password" placeholder="AIza..." />
+      </div>
+      <div class="hint" id="kbStats">در حال بررسی دیتابیس آفلاین...</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button onclick="closeSettings()">بستن</button>
+        <button class="primary" onclick="saveSettings()">ذخیره</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- بارگذاری دیتابیس آفلاین جداگانه -->
+  <script src="commands_data.js"></script>
+  <script>
+    const STATE_KEY = "martin_ai_v9_state";
+    let state = JSON.parse(localStorage.getItem(STATE_KEY) || "null") || {
+      userName: "دوست عزیز",
+      apiKey: "",
+      activeChatId: "default",
+      chats: {
+        default: { title: "گفتگوی اول", messages: [ { role: "bot", text: "سلام! مارتین AI V9 آماده است. می‌تونی «راهنما»، «تاس»، «حساب 12*8» یا هر دستور آفلاین دیگه رو بنویسی." } ] }
+      }
+    };
+
+    function saveState() { localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
+    function toggleSidebar() { document.getElementById("sidebar").classList.toggle("open"); renderChatList(); }
+    function openSettings() {
+      document.getElementById("userNameInput").value = state.userName || "";
+      document.getElementById("apiKeyInput").value = state.apiKey || "";
+      const count = (window.MARTIN_OFFLINE_DB || []).length;
+      document.getElementById("kbStats").textContent = `تعداد مدخل‌های دیتابیس آفلاین: ${count.toLocaleString("fa-IR")}`;
+      document.getElementById("settingsModal").classList.add("open");
+    }
+    function closeSettings() { document.getElementById("settingsModal").classList.remove("open"); }
+    function saveSettings() {
+      state.userName = document.getElementById("userNameInput").value.trim() || "دوست عزیز";
+      state.apiKey = document.getElementById("apiKeyInput").value.trim();
+      saveState();
+      closeSettings();
+    }
+
+    function newChat() {
+      const id = "chat_" + Date.now();
+      state.chats[id] = { title: "گفتگوی جدید", messages: [ { role: "bot", text: `سلام ${state.userName}! این گفتگوی جدید است.` } ] };
+      state.activeChatId = id;
+      saveState(); renderMessages(); renderChatList();
+    }
+
+    function renderChatList() {
+      const el = document.getElementById("chatList");
+      el.innerHTML = "";
+      Object.entries(state.chats).forEach(([id, c]) => {
+        const div = document.createElement("div");
+        div.className = "chat-item" + (id === state.activeChatId ? " active" : "");
+        div.textContent = c.title;
+        div.onclick = () => { state.activeChatId = id; saveState(); renderMessages(); renderChatList(); };
+        el.appendChild(div);
+      });
+    }
+
+    function renderMessages() {
+      const el = document.getElementById("messages");
+      el.innerHTML = "";
+      const chat = state.chats[state.activeChatId];
+      if (!chat) return;
+      chat.messages.forEach(m => {
+        const d = document.createElement("div");
+        d.className = "msg " + m.role;
+        d.textContent = m.text;
+        el.appendChild(d);
+      });
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function offlineReply(text) {
+      const t = text.trim();
+      if (t === "سلام" || t === "/start") return `سلام ${state.userName}! چطور می‌تونم کمکت کنم؟`;
+      if (t === "راهنما" || t === "دستورات") {
+        return "دستورات آفلاین:\n• سلام\n• تاس\n• ساعت / تاریخ\n• حساب <عبارت>\n• آمار دیتابیس\n• جستجو در دانشنامه آفلاین (هر کلمه‌ای بنویس)";
+      }
+      if (t === "تاس") return `🎲 تاس شد: ${Math.floor(Math.random() * 6) + 1}`;
+      if (t === "ساعت") return "🕒 ساعت سیستم: " + new Date().toLocaleTimeString("fa-IR");
+      if (t === "تاریخ") return "📅 تاریخ امروز: " + new Date().toLocaleDateString("fa-IR");
+      if (t === "آمار دیتابیس") {
+        const n = (window.MARTIN_OFFLINE_DB || []).length;
+        return `📦 دیتابیس آفلاین فعال است: ${n.toLocaleString("fa-IR")} ورودی آماده پاسخگویی.`;
+      }
+      if (t.startsWith("حساب ") || t.startsWith("=")) {
+        const expr = t.startsWith("=") ? t.slice(1) : t.slice(5);
+        if (/^[0-9+\-*/().\s]+$/.test(expr)) {
+          try { return "= " + Function('"use strict";return (' + expr + ')')(); } catch { return "عبارت حسابی معتبر نیست."; }
+        }
+        return "فقط اعداد و عملگرهای + - * / مجاز هستند.";
+      }
+      const db = window.MARTIN_OFFLINE_DB || [];
+      const found = db.find(item => t.includes(item.k) || item.k.includes(t));
+      if (found) return found.v;
+      return null;
+    }
+
+    async function callGemini(prompt) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "پاسخی از Gemini دریافت نشد.";
+    }
+
+    async function sendMessage() {
+      const inp = document.getElementById("input");
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = "";
+      const chat = state.chats[state.activeChatId];
+      chat.messages.push({ role: "user", text });
+      if (chat.messages.length === 2) chat.title = text.slice(0, 22);
+      renderMessages();
+
+      let reply = offlineReply(text);
+      if (!reply && state.apiKey) {
+        try { reply = await callGemini(text); } catch (e) { reply = "خطا در اتصال به Gemini API: " + e.message; }
+      }
+      if (!reply) reply = `موردی برای «${text}» در دیتابیس آفلاین پیدا نشد. برای پاسخ هوشمندتر، کلید Gemini API را در تنظیمات وارد کن.`;
+
+      chat.messages.push({ role: "bot", text: reply });
+      saveState();
+      renderMessages();
+    }
+
+    renderMessages();
+  </script>
+</body>
+</html>
